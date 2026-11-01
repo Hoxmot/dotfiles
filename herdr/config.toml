@@ -3,6 +3,11 @@
 # Only settings that differ from herdr's defaults are set; run
 # `herdr --default-config` to see everything else.
 
+# Skip herdr's first-run notification setup. herdr shows it on startup whenever
+# this key is missing, so without it a fresh machine linking this file would be
+# walked through a setup that's already been done.
+onboarding = false
+
 [theme]
 # Ghostty is already themed ayu-dark, and herdr ships no ayu theme, so rather
 # than approximating it with a bundled theme we follow the host terminal's
@@ -87,6 +92,10 @@ accent = "#e6b450"
 # `set-option -g allow-rename off` - herdr never renames tabs from the running
 # process, and prompting on create keeps names deliberate rather than generated.
 prompt_new_tab_name = true
+
+# Order the agent panel as an attention queue - agents needing input first -
+# rather than grouped by space, herdr's default. No tmux equivalent.
+agent_panel_sort = "priority"
 
 [advanced]
 # tmux used `history-limit 10000`, counted in lines; herdr counts bytes, so
