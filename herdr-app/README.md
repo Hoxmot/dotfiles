@@ -47,6 +47,12 @@ New default shortcuts have to be added by hand.
 | `ctrl+b` then `h/j/k/l` | focus pane |
 | `ctrl+b` then `alt+g` | lazygit |
 | `ctrl+b` then `c` / `cmd+t` | new tab, asking for its name |
+| `ctrl+b` then `P` / `]` | paste the clipboard |
+| `ctrl+b` then `,` / `$` | rename tab / space |
+| `ctrl+b` then `&` | close tab |
+| `ctrl+b` then `w` | go to a space or tab |
+| `ctrl+b` then `d` | close the window; terminals keep running, like detach |
+| `ctrl+b` then arrows | focus pane |
 
 `ctrl+b` also keeps herdr's default `n`, `p`, `x`, `z`, `b`, `s`, `?`, `1-9`,
 `shift+d`, `shift+n`, `shift+t`, `shift+w` and `shift+x`. See
@@ -85,3 +91,9 @@ These are the app's default behaviour, so nothing is set for them:
 * `advanced.scrollback_limit_bytes` has no documented setting.
 * Prefix binds with no app command: `e` (edit scrollback), `r` (resize mode),
   `q` (detach), `tab` and `shift+tab` (cycle panes).
+* From tmux: vi copy-mode (`[`, and `v`/`y`/`r` inside it), because the app has
+  no keyboard selection; `o`, `;` and vim-tmux-navigator's `ctrl+\` (next and
+  last pane); `{` and `}` (swap panes, which needs a direction here); and
+  `ctrl+arrows` (resize).
+* tmux's `s` (choose session) stays herdr's settings and `l` (last window) stays
+  focus right. Use `w` to pick a space or tab.

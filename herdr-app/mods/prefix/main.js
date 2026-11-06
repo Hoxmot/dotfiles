@@ -8,6 +8,9 @@ import { closeOverlay, props, run, theme } from "herdr";
 
 const go = (direction) => ["pane.go", { direction }];
 const splitRight = ["pane.split", { direction: "right" }];
+const renameSpace = ["space.rename"];
+const closeTab = ["tab.close"];
+const paste = ["terminal.paste"];
 
 const BINDS = {
   // Custom binds from herdr/config.toml. | is the same key as \ with shift, and
@@ -22,6 +25,25 @@ const BINDS = {
   l: go("right"),
   "alt-g": ["terminal.open", { argv: ["lazygit"], place: "tab", name: "lazygit" }],
 
+  // From tmux.conf. tmux's P pastes its own buffer; copying there went to the
+  // clipboard through pbcopy, so this pastes the clipboard.
+  "shift-p": paste,
+
+  // tmux's defaults, wherever the app has the same command. Shifted punctuation
+  // can arrive under either spelling.
+  ",": ["tab.rename"],
+  $: renameSpace,
+  "shift-4": renameSpace,
+  "&": closeTab,
+  "shift-7": closeTab,
+  "]": paste,
+  d: ["window.close"],
+  w: ["mod.open", { name: "picker" }],
+  left: go("left"),
+  down: go("down"),
+  up: go("up"),
+  right: go("right"),
+
   // herdr's default prefix layer, wherever the app has the same command.
   c: ["key-actions.new-tab"],
   n: ["tab.next"],
@@ -35,8 +57,8 @@ const BINDS = {
   "shift-d": ["space.close"],
   "shift-n": ["space.new"],
   "shift-t": ["tab.rename"],
-  "shift-w": ["space.rename"],
-  "shift-x": ["tab.close"],
+  "shift-w": renameSpace,
+  "shift-x": closeTab,
 };
 for (let index = 1; index <= 9; index++) BINDS[index] = ["tab.select", { index }];
 
@@ -57,6 +79,15 @@ function chord(event) {
   return `${alt ? "alt-" : ""}${shift ? "shift-" : ""}${event.key}`;
 }
 
+// Punctuation can report shift as well as the shifted character ("shift-?"), so
+// it falls back to the bare key. Letters and digits don't: shift+p isn't p, and
+// shift+5 isn't tab 5.
+function lookup(event) {
+  const bind = BINDS[chord(event)];
+  if (bind || /^[a-z0-9]$/i.test(event.key)) return bind;
+  return BINDS[event.key];
+}
+
 export default class Prefix extends View {
   init(_props, cx) {
     this.handle = cx.focus_handle();
@@ -67,7 +98,7 @@ export default class Prefix extends View {
     // A held ctrl+b repeats; that isn't the next key.
     if (event.is_held) return;
     closeOverlay(props().overlay);
-    const bind = BINDS[chord(event)] ?? BINDS[event.key];
+    const bind = lookup(event);
     if (bind) run(...bind);
   }
 
