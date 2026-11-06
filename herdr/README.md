@@ -4,6 +4,8 @@
 This config is a port of [tmux.conf](../tmux/tmux.conf), so the muscle memory
 carries over where herdr has an equivalent.
 
+For the desktop app, see [herdr-app](../herdr-app/README.md).
+
 ## Installation
 
 Unlike the other configs here, **link the file, not the folder**. herdr writes
