@@ -45,7 +45,7 @@ New default shortcuts have to be added by hand.
 | `ctrl+b` then `-` | split stacked |
 | `ctrl+b` then `h/j/k/l` | focus pane |
 | `ctrl+b` then `alt+g` | lazygit |
-| `ctrl+b` then `c` / `cmd+t` | new tab, asking for its name |
+| `ctrl+b` then `c` / `cmd+t` | new tab, numbered by herdr |
 | `ctrl+b` then `P` / `]` | paste the clipboard |
 | `ctrl+b` then `,` / `$` | rename tab / space |
 | `ctrl+b` then `&` | close tab |
@@ -66,8 +66,8 @@ foreground program with `hc get`, sends the chord to vim and lazygit with
 
 `<mod>.<command>` only reaches a mod that's in the shown layout, and shipped
 layouts are read-only. So `layouts/main-keys.json` is a clone of `main` with a
-zero-height `key-actions` block. On any other layout, `ctrl+hjkl`, `cmd+t` and
-`ctrl+b c` do nothing. Herdr doesn't update clones.
+zero-height `key-actions` block. On any other layout, `ctrl+hjkl` does nothing.
+Herdr doesn't update clones.
 
 ## What changed from herdr
 

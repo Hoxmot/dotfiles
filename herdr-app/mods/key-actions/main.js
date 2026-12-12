@@ -1,9 +1,8 @@
 // Key actions that keys.json can't express on its own, because they depend on
-// what's running or take more than one command. Bound as `key-actions.<command>`.
+// what's running. Bound as `key-actions.<command>`.
 //
 // left/down/up/right port vim-herdr-navigation: forward the chord to vim and to
-// TUIs that own it, otherwise move pane focus. new-tab ports
-// ui.prompt_new_tab_name.
+// TUIs that own it, otherwise move pane focus.
 //
 // The mod draws nothing, but it has to stay in the layout: `<mod>.<command>`
 // only reaches copies that are shown.
@@ -36,18 +35,12 @@ async function navigate(direction) {
   }
 }
 
-function newTab() {
-  run("tab.new");
-  run("tab.rename");
-}
-
 export default class KeyActions extends View {
   init(_props, cx) {
     cx.spawn(async () => {
       for (;;) {
         const command = await nextCommand();
         if (command in CHORDS) await navigate(command);
-        else if (command === "new-tab") newTab();
       }
     });
   }
