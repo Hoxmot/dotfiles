@@ -64,11 +64,11 @@ These are key sequences in `keys.json`, written `"ctrl-b h": "pane.go:left"`.
 foreground program with `hc get`, sends the chord to vim and lazygit with
 `hc keys`, and otherwise runs `pane.go`.
 
-Leaving nvim needs its half too. In `~/.config/nvim`,
-`lua/custom/plugins/vim-tmux-navigation.lua` sees `HC_TERMINAL_ID`, replaces
-vim-tmux-navigator's mappings, and at a split edge runs
-`herdr-app do pane.go --direction <dir>`. Without it, ctrl+hjkl stops at
-nvim's last split.
+Leaving nvim needs its half too: the editor side of
+[vim-herdr-navigation](https://github.com/paulbkim-dev/vim-herdr-navigation),
+loaded in `~/.config/nvim/lua/custom/plugins/vim-tmux-navigation.lua`. It sees
+`HC_TERMINAL_ID` and at a split edge runs `herdr-app do pane.go --direction <dir>`.
+Without it, ctrl+hjkl stops at nvim's last split.
 
 `<mod>.<command>` only reaches a mod that's in the shown layout, and shipped
 layouts are read-only. So `layouts/main-keys.json` is a clone of `main` with a
